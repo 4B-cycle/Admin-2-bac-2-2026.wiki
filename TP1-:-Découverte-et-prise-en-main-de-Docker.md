@@ -120,7 +120,11 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 2.  Votre container a-t'il des **ports** ouverts?  Après exécution de la commande `netstat -nltpu` nous pouvons observer qu'aucun port n'est ouvert.
-``
+```
+root@7cb2e6f2cc03:/# netstat -nltpu
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name 
+```
 
 
 ### 2.3. Faire tourner un service dans un container
@@ -128,6 +132,8 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+Quand on fait `user@ubuntu:~$ docker run --name mon-serveur-web nginx`, c'est simplement le port 80/tcp donc on ne sais pas accéder au site en faisant locahost car le port 80 est ouvert dans le conteneur mais il n'est pas publié sur la machine hôte. Par contre lorsque qu'on fait `user@ubuntu:~$ docker run -p 80:80 --name mon-serveur-web nginx`, on peut voir le site en faisant locahost car docker publie le port 80 du conteneur sur le port 80 de la machine hôte.
+
 
 
 ## 3. Construire des images
