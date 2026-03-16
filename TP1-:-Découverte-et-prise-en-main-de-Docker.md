@@ -132,14 +132,30 @@ Proto Recv-Q Send-Q Local Address           Foreign Address         State       
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
-Quand on fait `user@ubuntu:~$ docker run --name mon-serveur-web nginx`, c'est simplement le port 80/tcp donc on ne sais pas accéder au site en faisant locahost car le port 80 est ouvert dans le conteneur mais il n'est pas publié sur la machine hôte. Par contre lorsque qu'on fait `user@ubuntu:~$ docker run -p 80:80 --name mon-serveur-web nginx`, on peut voir le site en faisant locahost car docker publie le port 80 du conteneur sur le port 80 de la machine hôte.
+Quand on fait `user@ubuntu:~$ docker run --name mon-serveur-web nginx`, c'est simplement le port 80/tcp donc on ne sais pas accéder au site en faisant locahost car le port 80 est ouvert dans le conteneur mais il n'est pas publié sur la machine hôte.
+
+<img width="600" height="300" alt="Capture d&#39;écran 2026-03-14 204628" src="https://github.com/user-attachments/assets/0952ddae-e6dc-45c8-9944-cdccb5581e30" />
+
+
+ Par contre lorsque qu'on fait `user@ubuntu:~$ docker run -p 80:80 --name mon-serveur-web nginx`, on peut voir le site en faisant locahost car docker publie le port 80 du conteneur sur le port 80 de la machine hôte.
+
+<img width="600" height="300" alt="Capture d&#39;écran 2026-03-14 210023" src="https://github.com/user-attachments/assets/3e7f1f51-650e-40d2-afb4-076c73347379" />
+
 
 
 
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
+```
+user@ubuntu:~$ docker container commit /mon-serveur-web \srv-web
+sha256:94abf03e2a723d96792ca1e5281e90ff0bb57109fa70c6d89e112a8bf2e67a09
 
+user@ubuntu:~$ docker image ls
+REPOSITORY                  TAG       IMAGE ID       CREATED          SIZE
+srv-web                     latest    94abf03e2a72   40 seconds ago   215MB
+```
+Ensuite arrêter le container précédent et démarrer le nouveau sur base de la nouvelle image
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
