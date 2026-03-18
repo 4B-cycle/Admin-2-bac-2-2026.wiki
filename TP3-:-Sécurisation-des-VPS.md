@@ -74,7 +74,7 @@ J’ai ensuite copié la clé publique vers le compte etudiant de mon VPS en l�
 ```
 cat ~/.ssh/id_ed25519.pub | ssh USER@IP_VPS 'mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'
 ```
-Cette commande crée le répertoire .ssh si nécessaire, ajoute la clé au fichier authorized_keys et applique des droits restrictifs sur le dossier et le fichier.
+Cette commande crée le répertoire .ssh si nécessaire, ajoute la clé au fichier authorized_keys et applique des droits restrictifs sur le fichier.
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 ## 3.  Prise en main du VPS
