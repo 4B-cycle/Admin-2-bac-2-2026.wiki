@@ -78,6 +78,17 @@ Cette commande crée le répertoire .ssh si nécessaire, ajoute la clé au fichi
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 ## 3.  Prise en main du VPS
+Lancer le conteneur de test `hello-world` pour vérifier si tout fonctionne `docker run --rm hello-world`
+Cette commande permet de télécharger l'image officielle.
 
+Pour déployer le site web j'ai utiliser l'image de Nginx dans `/home/etudiant/site/index.html`
+
+L commande pour démarrer le conteneur Nginx avec le port 80 du VPS vers le port 80 du conteneur avec le dossier contenant le site.
+```
+docker run -d --name site-web \
+  -p 80:80 \
+  -v /home/etudiant/site:/usr/share/nginx/html:ro \
+  nginx:alpine
+```
 Indiquez sur quel VPS un site web a été déployé. 
 
