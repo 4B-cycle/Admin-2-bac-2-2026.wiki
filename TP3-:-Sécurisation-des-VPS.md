@@ -9,7 +9,7 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation
+- [x] Mettre à jour le système d'exploitation
 ```
 user@ubuntu:~$ sudo apt update && sudo apt upgrade -y
 [sudo] Mot de passe de user : 
@@ -19,16 +19,16 @@ Réception de :3 https://packages.microsoft.com/repos/code stable InRelease [3.
 ```
 
 
-- [ ] Modifier le port d'écoute SSH par défaut.  
+- [x] Modifier le port d'écoute SSH par défaut.  
 Aller dans `/etc/ssh/sshd_config`, enlever le # de la ligne "Port 22" si il y en a un et changer le port.
 Ensuite on peut vérifier si ça fonctionne en se connectant au vps en tapant la commande `ssh -p "nouveauPort" debian@IP_VPS`. Normalement en mettant le port 22 ce n'est plus censé fonctionner.
 
-- [ ] Créer un utilisateur avec des droits restreints
+- [x] Créer un utilisateur avec des droits restreints
 `sudo adduser "nomDuNouvelUtilisateur"` et pour ajouter l'utilisateur dans des groupes on tape cette commande 
 `sudo usermod -aG "nomDuNouvelUtilisateur" docker,users`
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
+- [x] Désactiver l'accès SSH de l'utilisateur ```root```
 À nouveau se rendre dans `/etc/ssh/sshd_config` et mettre la ligne `PermitRootLogin ....` à `PermitRootLogin no` et enlever le # devant si il est mis pour que ce ne soit plus un commentaire.
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [x] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 ```
 prof@vps-70d35d74:~$ sudo ufw status numbered
@@ -48,16 +48,33 @@ Status: active
 [ 9] 80/tcp (v6)                ALLOW IN    Anywhere (v6)             
 [10] 54321/tcp (v6)             ALLOW IN    Anywhere (v6)
 ```
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [x] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+
+```
+[DEFAULT]
+bantime  = 10m
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
+port    = xxxxx
+filter  = sshd
+backend = systemd
+logpath = /var/log/auth.log
+```
+
 
 
 ## 2. Mise en place de l'authentification SSH par clé
-
+SUR LE PC HÔTE
 Il faut créer la clé ssh dans le dossier .ssh du home en faisant `ssh-keygen -t ed25519 -a 100`
-Ensuite il faut copier la clé publique en faisant 
+La clé privée est stockée dans ~/.ssh/id_ed25519 et la clé publique dans ~/.ssh/id_ed25519.pub.
+J’ai ensuite copié la clé publique vers le compte etudiant de mon VPS en l’ajoutant au fichier ~/.ssh/authorized_keys : 
 ```
 cat ~/.ssh/id_ed25519.pub | ssh USER@IP_VPS 'mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'
 ```
+Cette commande crée le répertoire .ssh si nécessaire, ajoute la clé au fichier authorized_keys et applique des droits restrictifs sur le dossier et le fichier.
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 ## 3.  Prise en main du VPS
