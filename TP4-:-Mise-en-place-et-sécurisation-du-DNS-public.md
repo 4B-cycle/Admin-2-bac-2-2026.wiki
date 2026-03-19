@@ -15,10 +15,25 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 **Organisation du VPS**
 
 Quelle sera votre hiérarchie de répertoires?  
+Nous avons créé un utilisateur non privilégié dédié au projet (projet), ajouté au groupe docker, avec une authentification par clés SSH multiples.
+Notre arborescence de travail se trouve dans le répertoire `~/tp4/` de cet utilisateur. Elle est divisée en deux parties distinctes :
+`~/tp4/dns-server/` : Contient toute l'infrastructure de code de notre serveur DNS.
+
+Dockerfile : Pour la création de notre image sur mesure.
+
+config/ : Contient le fichier de configuration principal (named.conf).
+
+zones/ : Contient les fichiers de zone DNS (m1-6.zone).
+
+~/tp4/tps-admin-ii-2026-2tm1-6.wiki/ : Le clone local de notre Wiki Github, permettant de rédiger et de "commiter" notre documentation (fichiers .md) directement depuis le VPS.
+
 
 **Votre repository Github et son Wiki**
 
-Quelle structure allez-vous donner au repository et au wiki ?  
+Quelle structure allez-vous donner au repository et au wiki ? 
+
+Le Wiki (cloné dans tps-admin-ii-2026-2tm1-6.wiki/) est structuré par fichiers Markdown correspondant à chaque TP (ex: TP1 : Découverte et prise en main de Docker
+, etc.) afin de documenter pas à pas notre avancement.
 
 **Méthode de configuration**
 
